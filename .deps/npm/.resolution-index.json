@@ -1,0 +1,18 @@
+{
+  ".git/Smart Contracts/RegistroEstudiante.sol": {
+    "__sources__": {
+      ".git/Smart Contracts/RegistroEstudiante.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\n//Celeste Monge - 2022104799\r\npragma solidity ^0.8.0;\r\n\r\ncontract RegistroEstudiante{\r\n\r\n    string public nombre;\r\n    uint public nota;\r\n    uint public edad;\r\n    string public status;\r\n\r\n    function registrar ( string memory _nombre, uint _nota, uint _edad) public {\r\n        nombre = _nombre;\r\n        nota = _nota;\r\n        edad = _edad;\r\n\r\n        if (nota >= 70){\r\n            status = \"Aprobado\";\r\n        } else {\r\n            status = \"Reprobado\";\r\n        }\r\n    }\r\n}",
+        "file": ".git/Smart Contracts/RegistroEstudiante.sol"
+      }
+    }
+  },
+  ".git/Smart Contracts/ReservaSalas.sol": {
+    "__sources__": {
+      ".git/Smart Contracts/ReservaSalas.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\n//Celeste Monge - 2022104799\r\n\r\npragma solidity  ^0.8.0;\r\n\r\ncontract ReservaSalas{\r\n\r\n    address public owner;\r\n\r\n    struct Reserva{\r\n\r\n        address cliente;\r\n        string sala;\r\n        bool confirmada;\r\n    }\r\n\r\n    Reserva[] public reservas;\r\n\r\n    constructor(){\r\n\r\n        owner = msg.sender;\r\n\r\n    }\r\n\r\n    //eventos\r\n    event ReservaCreada(uint indice, address cliente, string sala);\r\n    event ReservaConfirmada(uint indice); \r\n\r\n    //modificador para validar que el duenno del contrato es quien ejecuta una funcion\r\n    modifier  soloOwner(){\r\n\r\n        require(msg.sender == owner,\"Usuario no autorizado\");\r\n        _;\r\n    }\r\n\r\n    function crearReserva(string memory _sala) public{\r\n        reservas.push(Reserva(msg.sender,_sala,false));\r\n        emit ReservaCreada (reservas.length - 1, msg.sender,_sala);\r\n    }\r\n\r\n    function confirmarReserva(uint _indice) public soloOwner{\r\n\r\n        require (_indice < reservas.length, \"Numero reserva invalido\");\r\n        require (reservas[_indice].confirmada == false, \"Reserva ya confirmada\");\r\n        reservas[_indice].confirmada=true;\r\n        emit ReservaConfirmada(_indice);\r\n    }\r\n\r\n    //devuelve total de reservas realizadas\r\n    function totalReservas() public view returns (uint){\r\n        return reservas.length;\r\n    }\r\n}",
+        "file": ".git/Smart Contracts/ReservaSalas.sol"
+      }
+    }
+  }
+}
